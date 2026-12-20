@@ -205,10 +205,58 @@ footer{margin-top:60px;background:var(--brand);color:#fff;padding:30px 0}
 footer .fields{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 footer input{font-family:inherit;font-size:16px;padding:9px 14px;border-radius:12px;border:none;min-width:220px;flex:1;background:rgba(255,255,255,.95);color:#14213d}
 @media print{header.top,.filters,.tabs{display:none}}
+
+/* ===== v2: unified table layout ===== */
+.hero{padding:32px 0 6px}
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
+.entry{padding:14px 16px}
+.lenstabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.lenstabs button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 14px;text-align:right;transition:.2s}
+.lenstabs button b{display:block;color:var(--brand);font-size:17px}
+.lenstabs button small{color:var(--muted);font-size:13.5px;line-height:1.4;display:block}
+.lenstabs button.on{border-color:var(--brand2);background:var(--soft);box-shadow:var(--shadow)}
+@media(max-width:700px){.lenstabs{grid-template-columns:1fr}}
+.quick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}
+.quick .lbl{color:var(--muted);font-size:14px;font-weight:700}
+.quick .chipbtn{font-size:16px;padding:2px 12px}
+.ptg{grid-template-columns:22px repeat(18,minmax(0,1fr))}
+.ptscroll .ptg{min-width:900px}
+.pl{display:grid;place-items:center;font-size:11px;color:var(--muted);direction:ltr}
+.tablewrap{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:stretch;direction:ltr}
+.vside{display:none;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding-top:34px;padding-bottom:70px}
+.vside .vl{writing-mode:vertical-rl;white-space:nowrap}
+.vline{flex:1;width:3px;background:currentColor;position:relative;border-radius:3px;min-height:60px}
+.vline::after{content:"";position:absolute;bottom:-2px;left:-6px;border-top:11px solid currentColor;border-left:7.5px solid transparent;border-right:7.5px solid transparent}
+.hbar{display:none;align-items:center;gap:8px;margin:0 0 6px 22px;font-size:13px;font-weight:800;min-width:900px}
+.hbar .line{flex:1;height:3px;background:currentColor;position:relative;border-radius:3px}
+.hbar .line::after{content:"";position:absolute;right:-2px;top:-6px;border-left:11px solid currentColor;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}
+.tablewrap.trend .vside,.tablewrap.trend .hbar{display:flex}
+.el.heat{background:color-mix(in srgb,#14b8a6 var(--hp),var(--card));border-color:color-mix(in srgb,#14b8a6 60%,transparent)}
+.el.heat.hi{color:#04222a}
+.el.heat.hi small{color:#0b4a52}
+.el.hl2{outline:3px solid var(--brand2);z-index:2}
+.heatleg{display:none;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.heatleg i{flex:1;min-width:120px;max-width:260px;height:12px;border-radius:8px;background:linear-gradient(90deg,var(--card),#14b8a6);border:1px solid var(--line)}
+.mini4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.mini4 div{background:var(--soft);border-radius:10px;padding:6px 2px;text-align:center;font-size:12.5px;color:var(--muted)}
+.mini4 b{display:block;font-size:18px;color:var(--brand)}
+.pt-layout{grid-template-columns:1fr 340px}
+.detail{max-height:calc(100vh - 100px);overflow:auto}
+@media(max-width:1000px){.pt-layout{grid-template-columns:1fr}.detail{position:static;max-height:none}}
+details.how{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.how summary{cursor:pointer;font-weight:800;color:var(--brand)}
+.panel{margin-top:26px}
+.panel h3.pt{font-size:23px;color:var(--brand);margin-bottom:10px}
+#lab .wrap{max-width:1500px}
+.pt-layout{grid-template-columns:1fr 310px}
+.ptscroll .ptg{min-width:780px}
+.hbar{min-width:780px}
+.el b{font-size:14px}
+.pt-layout>*,.tablewrap>.ptscroll{min-width:0}
+.ptscroll{overflow-x:auto}
 </style>
 </head>
 <body>
-
 <header class="top">
   <div class="wrap nav">
     <div class="brand">
@@ -217,199 +265,66 @@ footer input{font-family:inherit;font-size:16px;padding:9px 14px;border-radius:1
     </div>
     <nav class="links" id="navlinks">
       <a href="#home">الرئيسية</a>
-      <a href="#l1">الدرس 1: التطور</a>
-      <a href="#l2">الدرس 2: التصنيف</a>
-      <a href="#ptable">الجدول التفاعلي</a>
-      <a href="#l3">الدرس 3: التدرج</a>
-      <a href="#cards">بطاقات</a>
+      <a href="#lab">الجدول والدروس</a>
+      <a href="#cards">بطاقات المراجعة</a>
       <a href="#quiz">اختبري فهمك</a>
     </nav>
     <div class="tools">
-      <span class="pill hide-sm" id="progtext">0/7 أقسام • 0/18 سؤال</span>
+      <span class="pill hide-sm" id="progtext"></span>
       <button class="iconbtn" id="themeBtn" title="تبديل الوضع" aria-label="تبديل الوضع">🌙</button>
     </div>
   </div>
   <div class="pbar"><i id="pfill"></i></div>
 </header>
 
-<!-- ============ HOME ============ -->
-<section id="home" class="hero" style="padding-top:46px">
+<section id="home" class="hero">
   <div class="wrap">
     <span class="chip c-p">كيمياء 2-1 • ثاني ثانوي</span>
     <h1>الجدول الدوري والتدرج في خواص العناصر</h1>
-    <p class="big">الجدول الدوري هو خريطة الكيمياء: من موقع العنصر فيه تعرفين توزيعه الإلكتروني، وكم إلكترون تكافؤ له، وهل هو فلز أم لافلز، وكيف يتصرف في التفاعلات. إذا فهمتِ الاتجاهات وأسبابها، تستطيعين التنبؤ بخواص أي عنصر دون حفظ طويل.</p>
+    <p class="big">الجدول الدوري هو خريطة الكيمياء: من موقع العنصر فيه تعرفين توزيعه الإلكتروني، وكم إلكترون تكافؤ له، وهل هو فلز أم لافلز، وكيف تتدرج خواصه. هنا الدروس الثلاثة كلها داخل جدول واحد.</p>
     <div class="hero-atoms">
       <div class="stat"><b>7</b>دورات</div>
       <div class="stat"><b>18</b>مجموعة</div>
       <div class="stat"><b>4</b>فئات s • p • d • f</div>
       <div class="stat"><b>118</b>عنصرًا</div>
     </div>
-    <h2 style="margin-top:34px;font-size:22px">خريطة الفصل</h2>
-    <div class="grid g3">
-      <a class="card entry" href="#l1"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg></div><h3>الدرس الأول</h3><p>تطور الجدول الدوري: نيولاندز، مندليف، موزلي</p></a>
-      <a class="card entry" href="#l2"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/></svg></div><h3>الدرس الثاني</h3><p>تصنيف العناصر وفئات الجدول s وp وd وf</p></a>
-      <a class="card entry" href="#l3"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19L21 5M21 5h-6M21 5v6"/></svg></div><h3>الدرس الثالث</h3><p>تدرج الخواص: نصف القطر، طاقة التأين، الكهروسالبية</p></a>
-      <a class="card entry" href="#ptable"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><h3>الجدول الدوري التفاعلي</h3><p>اضغطي على أي عنصر لتري بطاقته كاملة</p></a>
-      <a class="card entry" href="#cards"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg></div><h3>مراجعة ذكية</h3><p>15 بطاقة قابلة للقلب للقواعد والاستثناءات</p></a>
-      <a class="card entry" href="#quiz"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9.5a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2M12 17h.01"/></svg></div><h3>اختبري فهمك</h3><p>18 سؤالًا مع تصحيح فوري وشرح مبسّط</p></a>
+    <div class="entries">
+      <a class="card entry" href="#lab" data-lens="1"><h3>الدرس 1</h3><p>تطور الجدول الدوري</p></a>
+      <a class="card entry" href="#lab" data-lens="2"><h3>الدرس 2</h3><p>تصنيف العناصر وفئات s وp وd وf</p></a>
+      <a class="card entry" href="#lab" data-lens="3"><h3>الدرس 3</h3><p>تدرج خواص العناصر</p></a>
+      <a class="card entry" href="#cards"><h3>مراجعة ذكية</h3><p>15 بطاقة قابلة للقلب</p></a>
+      <a class="card entry" href="#quiz"><h3>اختبري فهمك</h3><p>18 سؤالًا مع شرح فوري</p></a>
     </div>
   </div>
 </section>
 
-<!-- ============ LESSON 1 ============ -->
-<section id="l1" data-track>
+<section id="lab">
   <div class="wrap">
-    <div class="sec-title"><span class="num">الدرس 1</span><h2>تطور الجدول الدوري الحديث</h2></div>
-    <p class="lead">كيف انتقل العلماء من ترتيب العناصر حسب الكتلة إلى ترتيبها حسب العدد الذري؟</p>
-
-    <div class="tlbar"></div>
-    <div class="tl" id="tl">
-      <button data-i="0" class="on"><b>جون نيولاندز</b><small>قانون الثمانيات</small></button>
-      <button data-i="1"><b>لوثر ماير ومندليف</b><small>الكتلة الذرية والفراغات</small></button>
-      <button data-i="2"><b>هنري موزلي • 1913</b><small>العدد الذري</small></button>
+    <div class="sec-title"><span class="num">الدروس</span><h2>جدول واحد لكل الدروس</h2></div>
+    <p class="lead">اختاري الدرس فيتغير تلوين الجدول وشرحه تحته، واضغطي على أي عنصر لتري بطاقته وخطوات استخراج موقعه.</p>
+    <div class="lenstabs" id="lenstabs">
+      <button data-l="1"><b>١ • تطور الجدول</b><small>نيولاندز، مندليف، موزلي، والدورات والمجموعات</small></button>
+      <button data-l="2"><b>٢ • التصنيف والفئات</b><small>s وp وd وf، فلزات ولافلزات، وموقع العنصر</small></button>
+      <button data-l="3"><b>٣ • تدرج الخواص</b><small>نصف القطر، طاقة التأين، الكهروسالبية</small></button>
     </div>
-    <div class="card" id="tlbody"></div>
-
-    <h3 style="margin-top:26px">مقارنة سريعة: مندليف مقابل موزلي</h3>
-    <div class="card scroll-x">
-      <table class="t">
-        <thead><tr><th>وجه المقارنة</th><th>مندليف</th><th>موزلي</th></tr></thead>
-        <tbody>
-          <tr><td>أساس الترتيب</td><td>الكتلة الذرية المتزايدة</td><td>العدد الذري المتزايد</td></tr>
-          <tr><td>ماذا فعل بالفراغات؟</td><td>تركها وتنبأ بعناصر غير مكتشفة</td><td>فسّرها بأنها أعداد ذرية لم تُكتشف عناصرها بعد</td></tr>
-          <tr><td>المشكلة</td><td>بعض العناصر لا تتفق مع ترتيب الكتل الذرية</td><td>حلّ هذه المشكلة بترتيب العدد الذري</td></tr>
-          <tr><td>النتيجة</td><td>جدول دوري ناجح لكن بأساس غير دقيق</td><td>القانون الدوري الحديث: خواص العناصر دالة دورية في أعدادها الذرية</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 style="margin-top:30px">مكونات الجدول الدوري</h3>
-    <div class="grid g2">
-      <div class="card">
-        <h4>🟦 الدورات (صفوف أفقية)</h4>
-        <p>سبع دورات. <b>رقم الدورة = عدد مستويات الطاقة الرئيسية المشغولة</b> في ذرة العنصر (أكبر قيمة n).</p>
-        <h4>🟩 المجموعات (أعمدة رأسية)</h4>
-        <p>ثماني عشرة مجموعة. عناصر المجموعة الواحدة <b>تتشابه في الخواص الكيميائية</b> لأن لها العدد نفسه من إلكترونات التكافؤ.</p>
-      </div>
-      <div class="card">
-        <h4>تقسيم العناصر حسب الموقع</h4>
-        <ul class="clean">
-          <li><b>العناصر الممثلة:</b> المجموعتان 1 و2 والمجموعات 13 إلى 18.</li>
-          <li><b>العناصر الانتقالية:</b> المجموعات 3 إلى 12.</li>
-          <li><b>الانتقالية الداخلية:</b> اللانثانيدات والأكتنيدات، وتوضع أسفل الجدول.</li>
-        </ul>
-        <div class="ptg mini" id="blockmap" style="margin-top:12px"></div>
-        <div class="legend"><span class="chip c-s">s</span><span class="chip c-p">p</span><span class="chip c-d">d</span><span class="chip c-f">f</span></div>
-      </div>
-    </div>
-
-    <h3 style="margin-top:26px">فلزات • لافلزات • أشباه فلزات</h3>
-    <div class="grid g3">
-      <div class="card"><h4>الفلزات</h4><p>معظم العناصر، وتقع يسار الجدول ووسطه. لامعة وموصلة جيدة للحرارة والكهرباء وتميل لفقد الإلكترونات.</p></div>
-      <div class="card"><h4>اللافلزات</h4><p>تقع في أعلى يمين الجدول (مع الهيدروجين). رديئة التوصيل وتميل لكسب الإلكترونات.</p></div>
-      <div class="card"><h4>أشباه الفلزات</h4><p>تقع على حدّ يشبه الدرج بين الفلزات واللافلزات: B وSi وGe وAs وSb وTe. خواصها بين النوعين وتُستخدم كأشباه موصلات.</p></div>
-    </div>
-
-    <div class="note imp"><b class="tag">نقطة مهمة</b>الزئبق <b>Hg</b> هو الفلز السائل الوحيد، والبروم <b>Br</b> هو اللافلز السائل الوحيد عند درجة حرارة الغرفة.</div>
-    <div class="grid g2">
-      <div class="note imp" style="margin:0"><b class="tag">ملخص سريع</b>المجموعة 1: الفلزات القلوية • المجموعة 2: القلوية الأرضية • المجموعة 17: الهالوجينات • المجموعة 18: الغازات النبيلة.</div>
-      <div class="note diff" style="margin:0"><b class="tag">انتبهي للفرق</b>الهيدروجين يقع فوق المجموعة 1 لكنه <b>ليس</b> فلزًا قلويًا، فهو لافلز.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ LESSON 2 ============ -->
-<section id="l2" data-track>
-  <div class="wrap">
-    <div class="sec-title"><span class="num">الدرس 2</span><h2>تصنيف العناصر وفئات الجدول (s, p, d, f)</h2></div>
-    <p class="lead">آخر مستوى فرعي يمتلئ بالإلكترونات هو ما يحدد فئة العنصر، ومنها يتحدد موقعه.</p>
-
-    <div class="grid g4">
-      <div class="card"><span class="chip c-s">الفئة s</span><p>المجموعتان <b>1 و2</b> (+ الهيليوم He).</p></div>
-      <div class="card"><span class="chip c-p">الفئة p</span><p>المجموعات <b>13 إلى 18</b> (ما عدا He).</p></div>
-      <div class="card"><span class="chip c-d">الفئة d</span><p>المجموعات <b>3 إلى 12</b> وهي الفلزات الانتقالية.</p></div>
-      <div class="card"><span class="chip c-f">الفئة f</span><p>اللانثانيدات والأكتنيدات (الانتقالية الداخلية).</p></div>
-    </div>
-    <div class="note diff"><b class="tag">انتبهي للفرق</b>الهيليوم <b>He</b> توزيعه 1s² فينتمي للفئة <b>s</b>، لكنه يوضع في المجموعة <b>18</b> مع الغازات النبيلة لأن مستواه الخارجي ممتلئ.</div>
-
-    <h3>كيف أستخرج الموقع من التوزيع الإلكتروني؟</h3>
-    <div class="card">
-      <ol class="steps">
-        <li><b>الدورة</b> = أكبر رقم مستوى رئيسي (n) في التوزيع.</li>
-        <li><b>إلكترونات التكافؤ</b> (للممثلة) = عدد الإلكترونات في المستوى الأكبر n.</li>
-        <li><b>المجموعة:</b> الفئة s → رقم المجموعة = عدد إلكترونات s. الفئة p → المجموعة = 10 + (إلكترونات s وp في المستوى الأخير). الفئة d → المجموعة = إلكترونات (n−1)d + إلكترونات ns.</li>
-      </ol>
-    </div>
-
-    <h3 style="margin-top:24px">🎯 حدّدي موقع العنصر</h3>
-    <div class="card">
-      <p>اختاري عنصرًا من القائمة السريعة أو من القائمة المنسدلة، وسيظهر الموقع مع شرح الخطوات.</p>
-      <div class="chips" id="locChips"></div>
-      <div style="margin-bottom:10px"><label>أو اختاري عنصرًا آخر: <select id="locSel"></select></label></div>
-      <div class="locate">
-        <div id="locOut"></div>
-        <div>
-          <p style="margin-top:0;color:var(--muted)">موقعه في الجدول:</p>
-          <div class="ptg mini" id="locMap" style="padding:6px"></div>
-        </div>
-      </div>
-    </div>
-
-    <h3 style="margin-top:26px">تطبيقات حياتية سريعة</h3>
-    <div class="grid g3" id="apps"></div>
-  </div>
-</section>
-
-<!-- ============ PERIODIC TABLE ============ -->
-<section id="ptable" data-track>
-  <div class="wrap">
-    <div class="sec-title"><span class="num">استكشاف</span><h2>الجدول الدوري التفاعلي</h2></div>
-    <p class="lead">اختاري فلترًا لتمييز مجموعة من العناصر، ثم اضغطي على أي عنصر لعرض بطاقته.</p>
-    <div class="filters" id="fBlock"><span class="lbl">الفئة:</span></div>
-    <div class="filters" id="fType"><span class="lbl">النوع:</span></div>
-    <div class="filters" id="fGroup"><span class="lbl">المجموعات:</span></div>
+    <div class="filters" id="subbar"></div>
+    <div class="quick" id="quick"><span class="lbl">جرّبي عنصرًا:</span></div>
     <div class="pt-layout">
       <div class="card" style="padding:12px">
-        <div class="ptscroll"><div class="ptg" id="ptGrid"></div></div>
-        <div class="legend"><span class="chip c-s">s</span><span class="chip c-p">p</span><span class="chip c-d">d</span><span class="chip c-f">f</span><span style="color:var(--muted);font-size:14px">• الأرقام فوق الجدول هي أرقام المجموعات</span></div>
+        <div class="tablewrap" id="tablewrap">
+          <div class="vside" id="vside"></div>
+          <div class="ptscroll"><div class="hbar" id="hbar"></div><div class="ptg" id="ptGrid"></div></div>
+        </div>
+        <div class="legend" id="legend"><span class="chip c-s">s</span><span class="chip c-p">p</span><span class="chip c-d">d</span><span class="chip c-f">f</span><span style="color:var(--muted);font-size:14px">• أرقام أعلى الجدول = المجموعات • أرقام الجانب = الدورات</span></div>
+        <div class="heatleg" id="heatleg"><span>أقل</span><i></i><span>أعلى</span><span>(اتجاه عام للعناصر الممثلة، والباهت خارج المقارنة)</span></div>
       </div>
       <div class="card detail" id="detail"></div>
     </div>
+    <div class="panel" id="lessonBody"></div>
   </div>
 </section>
 
-<!-- ============ LESSON 3 ============ -->
-<section id="l3" data-track>
-  <div class="wrap">
-    <div class="sec-title"><span class="num">الدرس 3</span><h2>تدرج خواص العناصر</h2></div>
-    <p class="lead">اتجاه كل خاصية عبر الدورة وعبر المجموعة، مع السبب. السبب هو ما يثبّت المعلومة.</p>
-    <div class="tabs" id="l3tabs">
-      <button data-t="rad" class="on">نصف قطر الذرة</button>
-      <button data-t="ion">نصف قطر الأيون</button>
-      <button data-t="ie">طاقة التأين</button>
-      <button data-t="en">الكهروسالبية</button>
-      <button data-t="oct">قاعدة الثمانية</button>
-    </div>
-    <div id="l3body"></div>
-
-    <h3 style="margin-top:34px">⭐ المقارنة الذهبية الشاملة</h3>
-    <div class="card scroll-x">
-      <table class="t">
-        <thead><tr><th>الخاصية</th><th>عبر الدورة (يسار ← يمين)</th><th>السبب</th><th>عبر المجموعة (أعلى ← أسفل)</th><th>السبب</th></tr></thead>
-        <tbody>
-          <tr><td><b>نصف قطر الذرة</b></td><td class="down">يقل ↓</td><td>تزداد شحنة النواة مع ثبات عدد مستويات الطاقة، فيزداد الجذب</td><td class="up">يزداد ↑</td><td>تزداد مستويات الطاقة ويزداد الحجب</td></tr>
-          <tr><td><b>نصف قطر الأيون</b></td><td colspan="2">الكاتيون أصغر من ذرته • الأنيون أكبر من ذرته</td><td class="up">يزداد ↑ للأيونات المتشابهة الشحنة</td><td>زيادة عدد المستويات</td></tr>
-          <tr><td><b>طاقة التأين</b></td><td class="up">تزداد ↑ (مع استثناءات طفيفة)</td><td>يقل نصف القطر ويزداد جذب النواة للإلكترون الخارجي</td><td class="down">تقل ↓</td><td>يبعد الإلكترون الخارجي عن النواة وتزداد الحجب</td></tr>
-          <tr><td><b>الكهروسالبية</b></td><td class="up">تزداد ↑</td><td>يقل نصف القطر فيزداد جذب الذرة للإلكترونات المشتركة</td><td class="down">تقل ↓</td><td>يزداد نصف القطر فيضعف الجذب</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note imp"><b class="tag">ملخص سريع</b>الأعلى كهروسالبية: <b>F</b> (أعلى يمين الجدول، دون الغازات النبيلة). الأقل: <b>Fr / Cs</b> (أسفل يسار الجدول).</div>
-  </div>
-</section>
-
-<!-- ============ FLASHCARDS ============ -->
-<section id="cards" data-track>
+<section id="cards">
   <div class="wrap">
     <div class="sec-title"><span class="num">مراجعة</span><h2>بطاقات المراجعة السريعة</h2></div>
     <p class="lead">اقرئي السؤال وأجيبي في ذهنك، ثم اضغطي على البطاقة لتقلبيها.</p>
@@ -417,8 +332,7 @@ footer input{font-family:inherit;font-size:16px;padding:9px 14px;border-radius:1
   </div>
 </section>
 
-<!-- ============ QUIZ ============ -->
-<section id="quiz" data-track>
+<section id="quiz">
   <div class="wrap">
     <div class="sec-title"><span class="num">اختبري فهمك</span><h2>بنك الأسئلة التفاعلي</h2></div>
     <p class="lead">18 سؤالًا تغطي دروس الفصل. تصحيح فوري مع شرح مبسّط بعد كل إجابة.</p>
@@ -437,6 +351,7 @@ footer input{font-family:inherit;font-size:16px;padding:9px 14px;border-radius:1
 </footer>
 
 <script>
+
 /* ======================= DATA & LOGIC ======================= */
 const EL = [
 ["H","هيدروجين",1.008],["He","هيليوم",4.003],["Li","ليثيوم",6.94],["Be","بيريليوم",9.012],["B","بورون",10.81],["C","كربون",12.011],["N","نيتروجين",14.007],["O","أكسجين",15.999],["F","فلور",18.998],["Ne","نيون",20.180],
@@ -572,141 +487,29 @@ function lget(k){ try{ return localStorage.getItem(k); }catch(e){ return null; }
 function lset(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function jparse(s,d){ try{ return s?JSON.parse(s):d; }catch(e){ return d; } }
 
-/* theme */
 function setTheme(t){ document.documentElement.setAttribute("data-theme",t); $("#themeBtn").textContent=t==="dark"?"☀️":"🌙"; lset("theme",t); }
 setTheme(lget("theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"));
 $("#themeBtn").onclick=()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
 
-/* progress */
-const visited=new Set(jparse(lget("visited"),[]));
+const state={lens:1,sub:{1:"none",2:"all",3:"rad"}};
+const SYMZ={}; EL.forEach((e,i)=>{ SYMZ[e[0]]=i+1; });
+const ION_Z=Object.keys(ION).map(k=>SYMZ[k]);
+const OCT_Z=Object.keys(OCT).map(k=>SYMZ[k]);
+
+/* ---------- progress ---------- */
+const lensSeen=new Set(jparse(lget("lenses"),[]));
 const done=new Set(jparse(lget("qdone"),[]));
 function updProg(){
-  const secCount=7;
-  const pct=Math.min(100,Math.round((Math.min(visited.size,secCount)/secCount*50)+(done.size/QS.length*50)));
+  const pct=Math.min(100,Math.round(Math.min(lensSeen.size,3)/3*50+done.size/QS.length*50));
   $("#pfill").style.width=pct+"%";
-  $("#progtext").textContent=Math.min(visited.size,secCount)+"/"+secCount+" أقسام • "+done.size+"/"+QS.length+" سؤال";
+  $("#progtext").textContent=Math.min(lensSeen.size,3)+"/3 دروس • "+done.size+"/"+QS.length+" سؤال";
 }
 if("IntersectionObserver" in window){
-  const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ visited.add(e.target.id); lset("visited",JSON.stringify([...visited])); updProg(); } }); },{threshold:.2});
   const io2=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ $$("#navlinks a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id)); } }); },{rootMargin:"-35% 0px -60% 0px"});
-  $$("section[id]").forEach(s=>{ io.observe(s); io2.observe(s); });
+  $$("section[id]").forEach(s=>io2.observe(s));
 }
 
-/* ---------- timeline ---------- */
-const TL=[
-{h:"جون نيولاندز — قانون الثمانيات",b:`<p>رتّب نيولاندز العناصر المعروفة في زمنه حسب <b>الكتلة الذرية المتزايدة</b>، ولاحظ أن العنصر الثامن يشبه الأول في خواصه، كما تتكرر النغمة الموسيقية بعد ثماني نغمات. سُمّي ذلك <b>قانون الثمانيات</b>.</p>
-<ul class="clean"><li>تتكرر الخواص كل ثمانية عناصر.</li><li><b>حدود القانون:</b> نجح مع العناصر الخفيفة فقط ولم ينجح مع العناصر الأثقل، ولم يترك مكانًا لعناصر لم تُكتشف بعد.</li></ul>`},
-{h:"لوثر ماير ومندليف — الكتلة الذرية والفراغات",b:`<p>رتّب كل من لوثر ماير وديمتري مندليف العناصر حسب <b>الكتلة الذرية</b>، ولاحظا تكرار الخواص بصورة دورية. نشر مندليف جدوله وجعل العناصر المتشابهة في الخواص في العمود نفسه.</p>
-<ul class="clean"><li>ترك مندليف <b>فراغات</b> في جدوله لعناصر لم تُكتشف بعد.</li><li>تنبأ بخواص عناصر مثل <b>السكانديوم والجاليوم والجرمانيوم</b>، وتطابقت خواصها مع توقعاته بعد اكتشافها.</li><li><b>نقطة ضعف:</b> بعض العناصر لا تتفق مع ترتيب الكتل الذرية.</li></ul>`},
-{h:"هنري موزلي (1913) — العدد الذري",b:`<p>وجد موزلي أن <b>العدد الذري</b> (عدد البروتونات في النواة) هو الأساس الأدق لترتيب العناصر. بترتيبها حسب العدد الذري اختفت مشكلات ترتيب الكتل الذرية.</p>
-<div class="note imp"><b class="tag">نقطة مهمة</b>القانون الدوري الحديث: خواص العناصر دالة دورية في أعدادها الذرية.</div>`}
-];
-function showTL(i){ $$("#tl button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i)); $("#tlbody").innerHTML=`<h3>${TL[i].h}</h3>`+TL[i].b; }
-$$("#tl button").forEach(b=>b.onclick=()=>showTL(+b.dataset.i));
-showTL(0);
-
-/* ---------- grids ---------- */
-function gridCell(z){ const q=pos(z); if(q.b==="f") return {row:q.f==="lan"?9:10,col:3+q.fi}; return {row:q.p,col:q.g}; }
-function buildGrid(box,o){
-  o=o||{}; const mini=!!o.mini; const off=mini?0:1; box.innerHTML="";
-  const frag=document.createDocumentFragment();
-  if(!mini){ for(let g=1;g<=18;g++){ const h=document.createElement("div"); h.className="gh"; h.textContent=g; h.style.gridRow=1; h.style.gridColumn=g; frag.appendChild(h); } }
-  const sp=document.createElement("div"); sp.style.gridRow=8+off; sp.style.gridColumn="1 / -1"; sp.style.height=mini?"6px":"10px"; frag.appendChild(sp);
-  if(!mini){
-    [[6,"57–71"],[7,"89–103"]].forEach(([p,t])=>{ const d=document.createElement("div"); d.className="ph"; d.textContent=t; d.style.gridRow=p+off; d.style.gridColumn=3; frag.appendChild(d); });
-    [[9,"اللانثانيدات"],[10,"الأكتنيدات"]].forEach(([r,t])=>{ const d=document.createElement("div"); d.className="rowlbl"; d.textContent=t; d.style.gridRow=r+off; d.style.gridColumn="1 / 3"; frag.appendChild(d); });
-  }
-  for(let z=1;z<=118;z++){
-    const q=pos(z), gc=gridCell(z);
-    const e=document.createElement(mini?"span":"button");
-    e.className="el "+q.b+((o.hl===z)?" hl":"");
-    e.dataset.z=z; e.style.gridRow=gc.row+off; e.style.gridColumn=gc.col;
-    e.title=EL[z-1][0]+" — "+EL[z-1][1];
-    if(!mini){ e.innerHTML="<small>"+z+"</small><b>"+EL[z-1][0]+"</b>"; e.setAttribute("aria-label",EL[z-1][1]); }
-    frag.appendChild(e);
-  }
-  box.appendChild(frag);
-}
-buildGrid($("#blockmap"),{mini:true});
-
-/* ---------- detail card + filters ---------- */
-const GK={h:"لافلز (الهيدروجين)",alkali:"فلز قلوي",alkaline:"فلز قلوي أرضي",halogen:"هالوجين",noble:"غاز نبيل",transition:"عنصر انتقالي",inner:"انتقالي داخلي",other:"عنصر ممثل"};
-let selZ=17;
-function showDetail(z){
-  selZ=z; const e=EL[z-1], q=pos(z);
-  const d=$("#detail"); d.style.setProperty("--c","var(--"+q.b+")");
-  $$("#ptGrid .el").forEach(x=>x.classList.toggle("sel",+x.dataset.z===z));
-  d.innerHTML=`<div class="big"><div class="sym">${e[0]}</div><div><h3 style="margin:0">${e[1]}</h3><span style="color:var(--muted)">العدد الذري ${z}</span></div></div>
-  <dl>
-   <dt>الكتلة الذرية (تقريبية)</dt><dd>${e[2]}</dd>
-   <dt>الدورة</dt><dd>${q.p}</dd>
-   <dt>المجموعة</dt><dd>${q.g?q.g:"— (انتقالية داخلية)"}</dd>
-   <dt>الفئة</dt><dd>${q.b}</dd>
-   <dt>التوزيع الإلكتروني</dt><dd><span class="cfg">${cfgShort(z)}</span></dd>
-   <dt>الحالة الفيزيائية</dt><dd>${stateOf(z)}</dd>
-   <dt>التصنيف</dt><dd>${TYPE_AR[typeOf(z)]} • ${GK[groupKind(z)]}</dd>
-  </dl>${z>=104?'<p style="font-size:13.5px;color:var(--muted)">عنصر مُصنَّع: بعض خواصه متوقعة نظريًا.</p>':""}${z===46?'<p style="font-size:13.5px;color:var(--muted)">استثناء: توزيع Pd ينتهي بـ 4d¹⁰ دون إلكترون في 5s.</p>':""}`;
-}
-let curF="all";
-function match(z,f){ if(f==="all")return true; const i=f.indexOf("-"); const k=f.slice(0,i), v=f.slice(i+1); if(k==="b")return pos(z).b===v; if(k==="t")return typeOf(z)===v; if(k==="g")return groupKind(z)===v; return true; }
-function applyFilter(){
-  $$("#ptGrid .el").forEach(e=>e.classList.toggle("dim",!match(+e.dataset.z,curF)));
-  $$(".fbtn").forEach(b=>b.classList.toggle("on",b.dataset.f===curF));
-}
-[["fBlock",[["all","الكل"],["b-s","s"],["b-p","p"],["b-d","d"],["b-f","f"]]],
- ["fType",[["t-metal","فلزات"],["t-nonmetal","لافلزات"],["t-metalloid","أشباه فلزات"]]],
- ["fGroup",[["g-alkali","قلوية"],["g-alkaline","قلوية أرضية"],["g-transition","انتقالية"],["g-inner","انتقالية داخلية"],["g-halogen","هالوجينات"],["g-noble","غازات نبيلة"]]]
-].forEach(([id,items])=>{
-  const box=$("#"+id);
-  items.forEach(([f,t])=>{ const b=document.createElement("button"); b.className="fbtn"; b.dataset.f=f; b.textContent=t; b.onclick=()=>{ curF=(curF===f&&f!=="all")?"all":f; applyFilter(); }; box.appendChild(b); });
-});
-buildGrid($("#ptGrid"));
-$("#ptGrid").addEventListener("click",ev=>{ const e=ev.target.closest(".el"); if(!e)return; showDetail(+e.dataset.z); if(window.innerWidth<1000) $("#detail").scrollIntoView({behavior:"smooth",block:"nearest"}); });
-applyFilter(); showDetail(17);
-
-/* ---------- locate tool ---------- */
-const LOC=[11,17,13,26,2,12,8];
-const locChips=$("#locChips"), locSel=$("#locSel");
-LOC.forEach(z=>{ const b=document.createElement("button"); b.className="chipbtn"; b.dataset.z=z; b.textContent=EL[z-1][0]; b.onclick=()=>showLoc(z); locChips.appendChild(b); });
-for(let z=1;z<=54;z++){ const o=document.createElement("option"); o.value=z; o.textContent=EL[z-1][0]+" — "+EL[z-1][1]+" ("+z+")"; locSel.appendChild(o); }
-locSel.onchange=()=>showLoc(+locSel.value);
-function showLoc(z){
-  const q=pos(z), e=EL[z-1], c=config(z), val=valenceCount(z), ty=typeOf(z);
-  $$("#locChips .chipbtn").forEach(b=>b.classList.toggle("on",+b.dataset.z===z)); locSel.value=z;
-  let grpStep="";
-  if(q.b==="s"){
-    if(z===2) grpStep="الهيليوم: مستواه الخارجي ممتلئ (1s²) فيُوضع في المجموعة <b>18</b> مع الغازات النبيلة رغم أنه من الفئة s.";
-    else grpStep=`الفئة s: رقم المجموعة = عدد إلكترونات s = <b>${q.g}</b>.`;
-  } else if(q.b==="p"){
-    const s=c[q.p+"s"]||0,p=c[q.p+"p"]||0; grpStep=`الفئة p: المجموعة = 10 + (${s} + ${p}) = <b>${q.g}</b>.`;
-  } else {
-    const d=c[(q.p-1)+"d"]||0,s=c[q.p+"s"]||0; grpStep=`الفئة d: المجموعة = إلكترونات (n−1)d + إلكترونات ns = ${d} + ${s} = <b>${q.g}</b>.`;
-  }
-  let valStep;
-  if(q.b==="d") valStep=`عدد الإلكترونات في المستوى الخارجي ns = <b>${val}</b>. (في الانتقالية تشارك إلكترونات (n−1)d أيضًا في التفاعلات.)`;
-  else valStep=`عدد إلكترونات المستوى n = ${q.p} هو <b>${val}</b>.`;
-  $("#locOut").innerHTML=`<h3 style="margin-top:0">${e[1]} <span class="cfg">(${e[0]})</span> — العدد الذري ${z}</h3>
-   <div class="results"><div>الدورة<b>${q.p}</b></div><div>المجموعة<b>${q.g}</b></div><div>الفئة<b>${q.b}</b></div><div>إلكترونات التكافؤ<b>${val}</b></div><div>التصنيف<b>${TYPE_AR[ty]}</b></div><div>النوع<b style="font-size:16px">${GK[groupKind(z)]}</b></div></div>
-   <ol class="steps">
-    <li>التوزيع الإلكتروني: <span class="cfg">${cfgFull(z)}</span><br>مختصرًا: <span class="cfg">${cfgShort(z)}</span></li>
-    <li>الدورة = أكبر مستوى رئيسي n = <b>${q.p}</b>${z===46?" (استثناء: Pd لا إلكترون له في 5s لكنه في الدورة 5)":""}.</li>
-    <li>${valStep}</li>
-    <li>${grpStep}</li>
-   </ol>`;
-  buildGrid($("#locMap"),{mini:true,hl:z});
-}
-showLoc(11);
-
-/* ---------- applications ---------- */
-[["🦷","الفلور F","يُضاف بتراكيز محسوبة إلى معجون الأسنان وماء الشرب للمساعدة على تقوية مينا الأسنان وتقليل التسوس."],
- ["🔬","السيليكون Si والجرمانيوم Ge","من أشباه الفلزات؛ يدخلان في صناعة الرقائق الإلكترونية والخلايا الشمسية."],
- ["🔋","الليثيوم Li","فلز قلوي خفيف يُستخدم في بطاريات الهواتف والحواسيب والسيارات الكهربائية."],
- ["🥫","الألمنيوم Al","خفيف الوزن ومقاوم للتآكل نسبيًا؛ يُستخدم في علب المشروبات وتغليف الأطعمة وصناعات كثيرة."],
- ["🎆","الباريوم Ba","تعطي بعض مركباته اللون الأخضر في الألعاب النارية."],
- ["🪙","عناصر العملة (المجموعة 11)","النحاس Cu والفضة Ag والذهب Au استُخدمت تاريخيًا في صناعة العملات لثباتها النسبي."]
-].forEach(([em,t,d])=>{ const x=document.createElement("div"); x.className="card app"; x.innerHTML=`<div class="em">${em}</div><div><h4>${t}</h4><p>${d}</p></div>`; $("#apps").appendChild(x); });
-
-/* ---------- lesson 3 ---------- */
+/* ---------- helpers ---------- */
 function arrowSvg(dir,color){
   const rot={right:0,down:90,left:180,up:270}[dir];
   return `<svg width="46" height="46" viewBox="0 0 46 46" style="transform:rotate(${rot}deg)" aria-hidden="true"><path d="M6 23h32M27 12l11 11-11 11" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -730,10 +533,186 @@ function bohrSvg(e){
   });
   return s+"</svg>";
 }
+
+/* ---------- the single table ---------- */
+function gridCell(z){ const q=pos(z); if(q.b==="f") return {row:q.f==="lan"?10:11,col:4+q.fi}; return {row:q.p+1,col:q.g+1}; }
+function buildGrid(box){
+  box.innerHTML=""; const frag=document.createDocumentFragment();
+  for(let g=1;g<=18;g++){ const h=document.createElement("div"); h.className="gh"; h.textContent=g; h.style.gridRow=1; h.style.gridColumn=g+1; frag.appendChild(h); }
+  for(let p=1;p<=7;p++){ const h=document.createElement("div"); h.className="pl"; h.textContent=p; h.style.gridRow=p+1; h.style.gridColumn=1; frag.appendChild(h); }
+  const sp=document.createElement("div"); sp.style.gridRow=9; sp.style.gridColumn="1 / -1"; sp.style.height="10px"; frag.appendChild(sp);
+  [[6,"57–71"],[7,"89–103"]].forEach(([p,t])=>{ const d=document.createElement("div"); d.className="ph"; d.textContent=t; d.style.gridRow=p+1; d.style.gridColumn=4; frag.appendChild(d); });
+  [[10,"اللانثانيدات"],[11,"الأكتنيدات"]].forEach(([r,t])=>{ const d=document.createElement("div"); d.className="rowlbl"; d.textContent=t; d.style.gridRow=r; d.style.gridColumn="1 / 4"; frag.appendChild(d); });
+  for(let z=1;z<=118;z++){
+    const q=pos(z), gc=gridCell(z), e=document.createElement("button");
+    e.className="el "+q.b; e.dataset.z=z; e.style.gridRow=gc.row; e.style.gridColumn=gc.col;
+    e.title=EL[z-1][0]+" — "+EL[z-1][1]; e.setAttribute("aria-label",EL[z-1][1]);
+    e.innerHTML="<small>"+z+"</small><b>"+EL[z-1][0]+"</b>";
+    frag.appendChild(e);
+  }
+  box.appendChild(frag);
+}
+function mainX(q){ return q.g<=2?q.g-1:q.g-11; }
+function heatScore(z,prop){
+  const q=pos(z);
+  if(q.b==="f"||q.b==="d"||z===1) return null;
+  if(prop==="en"&&q.g===18) return null;
+  const x=mainX(q)/7, y=(q.p-1)/6;
+  return prop==="rad"?(0.7*y+0.3*(1-x)):(0.7*x+0.3*(1-y));
+}
+function m1(z,s){
+  const q=pos(z);
+  if(s==="none") return true;
+  if(s==="rep") return q.b==="s"||q.b==="p";
+  if(s==="trans") return q.b==="d";
+  if(s==="inner") return q.b==="f";
+  if(s==="mend") return [21,31,32].includes(z);
+  return true;
+}
+function match(z,f){ if(f==="all")return true; const i=f.indexOf("-"); const k=f.slice(0,i), v=f.slice(i+1); if(k==="b")return pos(z).b===v; if(k==="t")return typeOf(z)===v; if(k==="g")return groupKind(z)===v; return true; }
+function applyTable(){
+  const L=state.lens, S=state.sub[L];
+  const heat=(L===3&&["rad","ie","en"].includes(S))?S:null;
+  $$("#ptGrid .el").forEach(e=>{
+    const z=+e.dataset.z; let dim=false;
+    e.classList.remove("heat","hi","hl2"); e.style.removeProperty("--hp");
+    if(L===1) dim=!m1(z,S);
+    else if(L===2) dim=!match(z,S);
+    else if(heat){
+      const sc=heatScore(z,heat);
+      if(sc===null) dim=true; else { e.classList.add("heat"); if(sc>0.5) e.classList.add("hi"); e.style.setProperty("--hp",Math.round(8+sc*72)+"%"); }
+    } else {
+      const set=(S==="ion")?ION_Z:OCT_Z;
+      if(set.includes(z)) e.classList.add("hl2"); else dim=true;
+    }
+    e.classList.toggle("dim",dim);
+  });
+  const tw=$("#tablewrap");
+  tw.classList.toggle("trend",!!heat);
+  $("#heatleg").style.display=heat?"flex":"none";
+  $("#legend").style.display=heat?"none":"flex";
+  if(heat){
+    const pInc=heat!=="rad", gInc=heat==="rad";
+    const pc=pInc?"var(--ok)":"var(--bad)", gc=gInc?"var(--ok)":"var(--bad)";
+    const nm={rad:"نصف القطر",ie:"طاقة التأين",en:"الكهروسالبية"}[heat];
+    $("#hbar").style.color=pc; $("#hbar").innerHTML=`<span>${nm} عبر الدورة (يسار ← يمين): ${pInc?"تزداد":"تقل"}</span><div class="line"></div>`;
+    $("#vside").style.color=gc; $("#vside").innerHTML=`<span class="vl">${nm} عبر المجموعة (أعلى ← أسفل): ${gInc?"تزداد":"تقل"}</span><div class="vline"></div>`;
+  }
+}
+
+/* ---------- element card (with locate steps) ---------- */
+const GK={h:"لافلز (الهيدروجين)",alkali:"فلز قلوي",alkaline:"فلز قلوي أرضي",halogen:"هالوجين",noble:"غاز نبيل",transition:"عنصر انتقالي",inner:"انتقالي داخلي",other:"عنصر ممثل"};
+function stepsHtml(z){
+  const q=pos(z), c=config(z), val=valenceCount(z);
+  let grp;
+  if(q.b==="f") grp="الفئة f: تقع في الصفين السفليين (اللانثانيدات/الأكتنيدات) ولا يُحدَّد لها رقم مجموعة بهذه القاعدة.";
+  else if(q.b==="s") grp=(z===2)?"الهيليوم: مستواه الخارجي ممتلئ (1s²) فيُوضع في المجموعة <b>18</b> مع الغازات النبيلة رغم أنه من الفئة s.":`الفئة s: رقم المجموعة = عدد إلكترونات s = <b>${q.g}</b>.`;
+  else if(q.b==="p"){ const s=c[q.p+"s"]||0,p=c[q.p+"p"]||0; grp=`الفئة p: المجموعة = 10 + (${s} + ${p}) = <b>${q.g}</b>.`; }
+  else { const d=c[(q.p-1)+"d"]||0,s=c[q.p+"s"]||0; grp=`الفئة d: المجموعة = إلكترونات (n−1)d + إلكترونات ns = ${d} + ${s} = <b>${q.g}</b>.`; }
+  const vs=(q.b==="d"||q.b==="f")?`عدد الإلكترونات في المستوى الخارجي (n = ${q.p}) = <b>${val}</b>. (في الانتقالية تشارك إلكترونات المستوى الفرعي الداخلي أيضًا.)`:`عدد إلكترونات المستوى n = ${q.p} هو <b>${val}</b>.`;
+  return `<ol class="steps">
+   <li>التوزيع: <span class="cfg">${cfgFull(z)}</span></li>
+   <li>الدورة = أكبر مستوى رئيسي n = <b>${q.p}</b>${z===46?" (استثناء: Pd لا إلكترون له في 5s لكنه في الدورة 5)":""}.</li>
+   <li>${vs}</li>
+   <li>${grp}</li>
+   <li>الفئة = نوع آخر مستوى فرعي يمتلئ: <b>${q.b}</b>.</li>
+  </ol>`;
+}
+function showDetail(z){
+  const e=EL[z-1], q=pos(z), d=$("#detail"), val=valenceCount(z);
+  d.style.setProperty("--c","var(--"+q.b+")");
+  $$("#ptGrid .el").forEach(x=>x.classList.toggle("sel",+x.dataset.z===z));
+  $$("#quick .chipbtn").forEach(x=>x.classList.toggle("on",+x.dataset.z===z));
+  d.innerHTML=`<div class="big"><div class="sym">${e[0]}</div><div><h3 style="margin:0">${e[1]}</h3><span style="color:var(--muted)">العدد الذري ${z}</span></div></div>
+  <div class="mini4"><div>الدورة<b>${q.p}</b></div><div>المجموعة<b>${q.g?q.g:"—"}</b></div><div>الفئة<b>${q.b}</b></div><div>التكافؤ<b>${val}</b></div></div>
+  <dl>
+   <dt>الكتلة الذرية (تقريبية)</dt><dd>${e[2]}</dd>
+   <dt>التوزيع الإلكتروني</dt><dd><span class="cfg">${cfgShort(z)}</span></dd>
+   <dt>الحالة الفيزيائية</dt><dd>${stateOf(z)}</dd>
+   <dt>التصنيف</dt><dd>${TYPE_AR[typeOf(z)]} • ${GK[groupKind(z)]}</dd>
+  </dl>${z>=104?'<p style="font-size:13.5px;color:var(--muted)">عنصر مُصنَّع: بعض خواصه متوقعة نظريًا.</p>':""}
+  <details class="how" open><summary>كيف أستخرج موقعه؟</summary>${stepsHtml(z)}</details>`;
+}
+function pickEl(z,scroll){ showDetail(z); if(scroll&&window.innerWidth<1000) $("#detail").scrollIntoView({behavior:"smooth",block:"nearest"}); }
+
+/* ---------- lesson panels ---------- */
+const TL=[
+{h:"جون نيولاندز — قانون الثمانيات",b:`<p>رتّب نيولاندز العناصر المعروفة في زمنه حسب <b>الكتلة الذرية المتزايدة</b>، ولاحظ أن العنصر الثامن يشبه الأول في خواصه، كما تتكرر النغمة الموسيقية بعد ثماني نغمات. سُمّي ذلك <b>قانون الثمانيات</b>.</p>
+<ul class="clean"><li>تتكرر الخواص كل ثمانية عناصر.</li><li><b>حدود القانون:</b> نجح مع العناصر الخفيفة فقط ولم ينجح مع العناصر الأثقل، ولم يترك مكانًا لعناصر لم تُكتشف بعد.</li></ul>`},
+{h:"لوثر ماير ومندليف — الكتلة الذرية والفراغات",b:`<p>رتّب كل من لوثر ماير وديمتري مندليف العناصر حسب <b>الكتلة الذرية</b>، ولاحظا تكرار الخواص بصورة دورية. نشر مندليف جدوله وجعل العناصر المتشابهة في الخواص في العمود نفسه.</p>
+<ul class="clean"><li>ترك مندليف <b>فراغات</b> في جدوله لعناصر لم تُكتشف بعد.</li><li>تنبأ بخواص عناصر مثل <b>السكانديوم والجاليوم والجرمانيوم</b> (اضغطي «تنبؤات مندليف» فوق الجدول لتري أماكنها)، وتطابقت خواصها مع توقعاته بعد اكتشافها.</li><li><b>نقطة ضعف:</b> بعض العناصر لا تتفق مع ترتيب الكتل الذرية.</li></ul>`},
+{h:"هنري موزلي (1913) — العدد الذري",b:`<p>وجد موزلي أن <b>العدد الذري</b> (عدد البروتونات في النواة) هو الأساس الأدق لترتيب العناصر، وهو الترتيب الذي تراه في الجدول أمامك (الأرقام الصغيرة فوق الرموز). بهذا الترتيب اختفت مشكلات ترتيب الكتل الذرية.</p>
+<div class="note imp"><b class="tag">نقطة مهمة</b>القانون الدوري الحديث: خواص العناصر دالة دورية في أعدادها الذرية.</div>`}
+];
+const LENS_TITLE={1:"الدرس 1: تطور الجدول الدوري الحديث",2:"الدرس 2: تصنيف العناصر وفئات الجدول (s, p, d, f)",3:"الدرس 3: تدرج خواص العناصر"};
+const LENS={
+1:{html:()=>`
+ <div class="tlbar"></div>
+ <div class="tl" id="tl"><button data-i="0" class="on"><b>جون نيولاندز</b><small>قانون الثمانيات</small></button><button data-i="1"><b>لوثر ماير ومندليف</b><small>الكتلة الذرية والفراغات</small></button><button data-i="2"><b>هنري موزلي • 1913</b><small>العدد الذري</small></button></div>
+ <div class="card" id="tlbody"></div>
+ <h3 style="margin-top:24px">مقارنة سريعة: مندليف مقابل موزلي</h3>
+ <div class="card scroll-x"><table class="t">
+  <thead><tr><th>وجه المقارنة</th><th>مندليف</th><th>موزلي</th></tr></thead>
+  <tbody>
+   <tr><td>أساس الترتيب</td><td>الكتلة الذرية المتزايدة</td><td>العدد الذري المتزايد</td></tr>
+   <tr><td>ماذا فعل بالفراغات؟</td><td>تركها وتنبأ بعناصر غير مكتشفة</td><td>فسّرها بأنها أعداد ذرية لم تُكتشف عناصرها بعد</td></tr>
+   <tr><td>المشكلة</td><td>بعض العناصر لا تتفق مع ترتيب الكتل الذرية</td><td>حلّ هذه المشكلة بترتيب العدد الذري</td></tr>
+   <tr><td>النتيجة</td><td>جدول دوري ناجح لكن بأساس غير دقيق</td><td>القانون الدوري الحديث</td></tr>
+  </tbody></table></div>
+ <h3 style="margin-top:24px">مكونات الجدول الدوري</h3>
+ <div class="grid g2">
+  <div class="card"><h4>🟦 الدورات (صفوف أفقية)</h4><p>سبع دورات. <b>رقم الدورة = عدد مستويات الطاقة الرئيسية المشغولة</b> (أكبر قيمة n).</p>
+   <h4>🟩 المجموعات (أعمدة رأسية)</h4><p>ثماني عشرة مجموعة. عناصر المجموعة الواحدة <b>تتشابه في الخواص الكيميائية</b> لأن لها العدد نفسه من إلكترونات التكافؤ.</p></div>
+  <div class="card"><h4>تقسيم العناصر حسب الموقع (جرّبي أزرار «تمييز» فوق الجدول)</h4>
+   <ul class="clean"><li><b>العناصر الممثلة:</b> المجموعتان 1 و2 والمجموعات 13 إلى 18.</li><li><b>العناصر الانتقالية:</b> المجموعات 3 إلى 12.</li><li><b>الانتقالية الداخلية:</b> اللانثانيدات والأكتنيدات أسفل الجدول.</li></ul></div>
+ </div>
+ <h3 style="margin-top:24px">فلزات • لافلزات • أشباه فلزات</h3>
+ <div class="grid g3">
+  <div class="card"><h4>الفلزات</h4><p>معظم العناصر، يسار الجدول ووسطه. لامعة وموصلة جيدة للحرارة والكهرباء وتميل لفقد الإلكترونات.</p></div>
+  <div class="card"><h4>اللافلزات</h4><p>أعلى يمين الجدول (مع الهيدروجين). رديئة التوصيل وتميل لكسب الإلكترونات.</p></div>
+  <div class="card"><h4>أشباه الفلزات</h4><p>على حدّ يشبه الدرج: B وSi وGe وAs وSb وTe. خواصها بين النوعين وتُستخدم كأشباه موصلات.</p></div>
+ </div>
+ <div class="note imp"><b class="tag">نقطة مهمة</b>الزئبق <b>Hg</b> هو الفلز السائل الوحيد، والبروم <b>Br</b> هو اللافلز السائل الوحيد عند درجة حرارة الغرفة.</div>
+ <div class="grid g2">
+  <div class="note imp" style="margin:0"><b class="tag">ملخص سريع</b>المجموعة 1: الفلزات القلوية • 2: القلوية الأرضية • 17: الهالوجينات • 18: الغازات النبيلة.</div>
+  <div class="note diff" style="margin:0"><b class="tag">انتبهي للفرق</b>الهيدروجين يقع فوق المجموعة 1 لكنه <b>ليس</b> فلزًا قلويًا، فهو لافلز.</div>
+ </div>`,
+ init:()=>{
+  const show=i=>{ $$("#tl button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i)); $("#tlbody").innerHTML=`<h3>${TL[i].h}</h3>`+TL[i].b; };
+  $$("#tl button").forEach(b=>{ b.onclick=()=>show(+b.dataset.i); });
+  show(0);
+ }},
+2:{html:()=>`
+ <div class="grid g4">
+  <div class="card"><span class="chip c-s">الفئة s</span><p>المجموعتان <b>1 و2</b> (+ الهيليوم He).</p></div>
+  <div class="card"><span class="chip c-p">الفئة p</span><p>المجموعات <b>13 إلى 18</b> (ما عدا He).</p></div>
+  <div class="card"><span class="chip c-d">الفئة d</span><p>المجموعات <b>3 إلى 12</b> وهي الفلزات الانتقالية.</p></div>
+  <div class="card"><span class="chip c-f">الفئة f</span><p>اللانثانيدات والأكتنيدات (الانتقالية الداخلية).</p></div>
+ </div>
+ <div class="note diff"><b class="tag">انتبهي للفرق</b>الهيليوم <b>He</b> توزيعه 1s² فينتمي للفئة <b>s</b>، لكنه يوضع في المجموعة <b>18</b> لأن مستواه الخارجي ممتلئ. (اضغطي على He في الجدول لتري الخطوات.)</div>
+ <h3>كيف أستخرج الموقع من التوزيع الإلكتروني؟</h3>
+ <div class="card"><ol class="steps">
+  <li><b>الدورة</b> = أكبر رقم مستوى رئيسي (n) في التوزيع.</li>
+  <li><b>إلكترونات التكافؤ</b> (للممثلة) = عدد الإلكترونات في المستوى الأكبر n.</li>
+  <li><b>المجموعة:</b> الفئة s → عدد إلكترونات s. الفئة p → 10 + (إلكترونات s وp في المستوى الأخير). الفئة d → إلكترونات (n−1)d + إلكترونات ns.</li>
+ </ol><p style="margin-bottom:0;color:var(--muted)">اضغطي على أي عنصر (أو على Na وCl وAl وFe وHe وMg وO فوق الجدول) لتري هذه الخطوات مطبّقة في بطاقته.</p></div>
+ <h3 style="margin-top:24px">تطبيقات حياتية سريعة</h3>
+ <div class="grid g3" id="apps"></div>`,
+ init:()=>{
+  [["🦷","الفلور F","يُضاف بتراكيز محسوبة إلى معجون الأسنان وماء الشرب للمساعدة على تقوية مينا الأسنان وتقليل التسوس."],
+   ["🔬","السيليكون Si والجرمانيوم Ge","من أشباه الفلزات؛ يدخلان في صناعة الرقائق الإلكترونية والخلايا الشمسية."],
+   ["🔋","الليثيوم Li","فلز قلوي خفيف يُستخدم في بطاريات الهواتف والحواسيب والسيارات الكهربائية."],
+   ["🥫","الألمنيوم Al","خفيف الوزن ومقاوم للتآكل نسبيًا؛ يُستخدم في علب المشروبات وتغليف الأطعمة."],
+   ["🎆","الباريوم Ba","تعطي بعض مركباته اللون الأخضر في الألعاب النارية."],
+   ["🪙","عناصر العملة (المجموعة 11)","النحاس Cu والفضة Ag والذهب Au استُخدمت تاريخيًا في صناعة العملات لثباتها النسبي."]
+  ].forEach(([em,t,d])=>{ const x=document.createElement("div"); x.className="card app"; x.innerHTML=`<div class="em">${em}</div><div><h4>${t}</h4><p>${d}</p></div>`; $("#apps").appendChild(x); });
+ }}
+};
+const PROP_TITLE={rad:"نصف قطر الذرة",ion:"نصف قطر الأيون",ie:"طاقة التأين",en:"الكهروسالبية",oct:"قاعدة الثمانية"};
 const PANELS={
 rad:{
  html:()=>`
- <div class="note imp"><b class="tag">نقطة مهمة</b>نصف قطر الذرة: نصف المسافة بين نواتي ذرتين متماثلتين متجاورتين. هو مقياس حجم الذرة.</div>
+ <div class="note imp"><b class="tag">نقطة مهمة</b>نصف قطر الذرة: نصف المسافة بين نواتي ذرتين متماثلتين متجاورتين. هو مقياس حجم الذرة. (الجدول فوقك ملوّن حسب الاتجاه العام: الأغمق = أكبر حجمًا.)</div>
  <div class="grid g2">
   ${trendCard("عبر الدورة (يسار ← يمين)",false,"يقل","right","تزداد شحنة النواة الموجبة بينما يبقى عدد مستويات الطاقة ثابتًا، فتجذب النواة الإلكترونات بقوة أكبر.")}
   ${trendCard("عبر المجموعة (أعلى ← أسفل)",true,"يزداد","down","يزداد عدد مستويات الطاقة ويزداد الحجب بين النواة والإلكترونات الخارجية، فتبتعد عنها.")}
@@ -761,7 +740,7 @@ ion:{
  </div>`,
  init:()=>{
   const st={k:"Na",ion:false}, chips=$("#ionChips");
-  Object.keys(ION).forEach(k=>{ const b=document.createElement("button"); b.className="chipbtn"; b.textContent=k; b.onclick=()=>{ st.k=k; st.ion=false; upd(); }; chips.appendChild(b); });
+  Object.keys(ION).forEach(k=>{ const b=document.createElement("button"); b.className="chipbtn"; b.textContent=k; b.onclick=()=>{ st.k=k; st.ion=false; upd(); pickEl(SYMZ[k]); }; chips.appendChild(b); });
   $("#ionBtn").onclick=()=>{ st.ion=!st.ion; upd(); };
   function upd(){
     const d=ION[st.k], cat=d.atom>d.ion, size=st.ion?d.ion:d.atom;
@@ -779,7 +758,7 @@ ion:{
 },
 ie:{
  html:()=>`
- <div class="note imp"><b class="tag">نقطة مهمة</b>طاقة التأين الأولى: أقل طاقة لازمة لانتزاع أقوى إلكترون ارتباطًا من ذرة غازية متعادلة. طاقة التأين الثانية: الطاقة اللازمة لانتزاع إلكترون ثانٍ من الأيون الموجب (+1).</div>
+ <div class="note imp"><b class="tag">نقطة مهمة</b>طاقة التأين الأولى: أقل طاقة لازمة لانتزاع أقوى إلكترون ارتباطًا من ذرة غازية متعادلة. طاقة التأين الثانية: الطاقة اللازمة لانتزاع إلكترون ثانٍ من الأيون الموجب (+1). (الأغمق في الجدول = طاقة تأين أعلى.)</div>
  <div class="grid g2">
   ${trendCard("عبر الدورة",true,"تزداد","right","يقل نصف القطر ويزداد جذب النواة للإلكترون الخارجي، فيصعب انتزاعه.")}
   ${trendCard("عبر المجموعة",false,"تقل","down","يبعد الإلكترون الخارجي عن النواة ويزداد الحجب، فيسهل انتزاعه.")}
@@ -788,7 +767,7 @@ ie:{
   <div class="card"><h4>الدورة 3: الطاقة الأولى (kJ/mol)</h4><div id="chIe1"></div></div>
   <div class="card"><h4>المجموعة 1: الطاقة الأولى (kJ/mol)</h4><div id="chIe2"></div></div>
  </div>
- <div class="note diff"><b class="tag">انتبهي للفرق</b>الاتجاه العام يزداد عبر الدورة، لكن توجد انخفاضات طفيفة مثل Al (أقل من Mg) وS (أقل من P) في الدورة 3. الأساس الذي يُعتمد عليه هو الاتجاه العام.</div>
+ <div class="note diff"><b class="tag">انتبهي للفرق</b>الاتجاه العام يزداد عبر الدورة، لكن توجد انخفاضات طفيفة مثل Al (أقل من Mg) وS (أقل من P) في الدورة 3 (الأعمدة الحمراء). الأساس الذي يُعتمد عليه هو الاتجاه العام.</div>
  <h3 style="margin-top:22px">⚠️ القفزة الكبيرة في طاقات التأين المتتالية</h3>
  <div class="card">
   <p style="margin-top:0">اختاري عنصرًا وانظري أين تحدث القفزة الكبيرة (العمود الأحمر).</p>
@@ -799,11 +778,11 @@ ie:{
  init:()=>{
   bars("#chIe1",IE_P3,{hl:[2,5]}); bars("#chIe2",IE_G1);
   const chips=$("#succChips"); let cur="Na";
-  Object.keys(IE_SUCC).forEach(k=>{ const b=document.createElement("button"); b.className="chipbtn"; b.textContent=k; b.onclick=()=>{ cur=k; upd(); }; chips.appendChild(b); });
+  Object.keys(IE_SUCC).forEach(k=>{ const b=document.createElement("button"); b.className="chipbtn"; b.textContent=k; b.onclick=()=>{ cur=k; upd(); pickEl(SYMZ[k]); }; chips.appendChild(b); });
   function upd(){
     $$("#succChips .chipbtn").forEach(b=>b.classList.toggle("on",b.textContent===cur));
     const v=IE_SUCC[cur], j=IE_JUMP[cur];
-    bars("#chSucc",v.map((x,i)=>["IE"+(i+1),x,i+1===j+1?"القفزة":""]),{hl:[j]});
+    bars("#chSucc",v.map((x,i)=>["IE"+(i+1),x,i===j?"القفزة":""]),{hl:[j]});
     const g={Na:1,Mg:2,Al:13}[cur];
     $("#succTxt").innerHTML=`${cur}: تحدث القفزة الكبيرة بعد انتزاع الإلكترون رقم <b>${j}</b>، أي أن له <b>${j}</b> إلكترون تكافؤ ويقع في المجموعة <b>${g}</b>. الإلكترون التالي يُنتزع من مستوى داخلي ممتلئ قريب جدًا من النواة، فيحتاج طاقة أكبر بكثير.`;
   }
@@ -812,7 +791,7 @@ ie:{
 },
 en:{
  html:()=>`
- <div class="note imp"><b class="tag">نقطة مهمة</b>الكهروسالبية: قدرة الذرة على جذب الإلكترونات في الرابطة الكيميائية نحوها.</div>
+ <div class="note imp"><b class="tag">نقطة مهمة</b>الكهروسالبية: قدرة الذرة على جذب الإلكترونات في الرابطة الكيميائية نحوها. (الغازات النبيلة باهتة لأنها لا تكوّن روابط عادةً.)</div>
  <div class="grid g2">
   ${trendCard("عبر الدورة",true,"تزداد","right","يقل نصف القطر فيزداد جذب الذرة للإلكترونات المشتركة.")}
   ${trendCard("عبر المجموعة",false,"تقل","down","يزداد نصف القطر وتبعد الإلكترونات عن النواة فيضعف الجذب.")}
@@ -824,7 +803,7 @@ en:{
  </div>
  <p style="color:var(--muted);font-size:14px">القيم حسب مقياس باولنج.</p>
  <div class="note imp"><b class="tag">ملخص سريع</b>الأعلى كهروسالبية: <b>F</b> • الأقل: <b>Fr / Cs</b>.</div>`,
- init:()=>{ bars("#chEn1",EN_P2,{ok:[6]}); bars("#chEn2",EN_G17,{ok:[0]}); bars("#chEn3",EN_G1,{hl:[4]},4); }
+ init:()=>{ bars("#chEn1",EN_P2,{ok:[6]}); bars("#chEn2",EN_G17,{ok:[0]}); bars("#chEn3",EN_G1,{hl:[4]}); }
 },
 oct:{
  html:()=>`
@@ -840,24 +819,80 @@ oct:{
  </div>`,
  init:()=>{
   const chips=$("#octChips"); let cur="Na";
-  Object.keys(OCT).forEach(k=>{ const b=document.createElement("button"); b.className="chipbtn"; b.textContent=k; b.onclick=()=>{ cur=k; upd(); }; chips.appendChild(b); });
+  Object.keys(OCT).forEach(k=>{ const b=document.createElement("button"); b.className="chipbtn"; b.textContent=k; b.onclick=()=>{ cur=k; upd(); pickEl(SYMZ[k]); }; chips.appendChild(b); });
   function upd(){
     $$("#octChips .chipbtn").forEach(b=>b.classList.toggle("on",b.textContent===cur));
     const d=OCT[cur], after=d.lose?d.z-d.lose:d.z+d.gain;
-    const s1=shells(d.z).join(","), s2=shells(after).join(",");
-    $("#octOut").innerHTML=`<figure>${bohrSvg(d.z)}<figcaption>${cur} (${d.z}e⁻)<br>${s1}</figcaption></figure><div style="align-self:center;font-size:32px">⟶</div><figure>${bohrSvg(after)}<figcaption>${d.sym} (${after}e⁻)<br>${s2}</figcaption></figure>`;
+    $("#octOut").innerHTML=`<figure>${bohrSvg(d.z)}<figcaption>${cur} (${d.z}e⁻)<br>${shells(d.z).join(",")}</figcaption></figure><div style="align-self:center;font-size:32px">⟶</div><figure>${bohrSvg(after)}<figcaption>${d.sym} (${after}e⁻)<br>${shells(after).join(",")}</figcaption></figure>`;
     $("#octTxt").innerHTML=`${cur} ${d.lose?"تفقد <b>"+d.lose+"</b> إلكترون":"تكسب <b>"+d.gain+"</b> إلكترون"} فتصبح <b>${d.sym}</b> بتوزيع الغاز النبيل <b>${after===10?"Ne":"Ar"}</b>.`;
   }
   upd();
  }
 }
 };
-function showPanel(t){
-  const p=PANELS[t]; $("#l3body").innerHTML=p.html(); if(p.init)p.init();
-  $$("#l3tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+function goldHtml(){ return `
+ <h3 style="margin-top:34px">⭐ المقارنة الذهبية الشاملة</h3>
+ <div class="card scroll-x"><table class="t">
+  <thead><tr><th>الخاصية</th><th>عبر الدورة (يسار ← يمين)</th><th>السبب</th><th>عبر المجموعة (أعلى ← أسفل)</th><th>السبب</th></tr></thead>
+  <tbody>
+   <tr><td><b>نصف قطر الذرة</b></td><td class="down">يقل ↓</td><td>تزداد شحنة النواة مع ثبات عدد مستويات الطاقة، فيزداد الجذب</td><td class="up">يزداد ↑</td><td>تزداد مستويات الطاقة ويزداد الحجب</td></tr>
+   <tr><td><b>نصف قطر الأيون</b></td><td colspan="2">الكاتيون أصغر من ذرته • الأنيون أكبر من ذرته</td><td class="up">يزداد ↑ للأيونات المتشابهة الشحنة</td><td>زيادة عدد المستويات</td></tr>
+   <tr><td><b>طاقة التأين</b></td><td class="up">تزداد ↑ (مع استثناءات طفيفة)</td><td>يقل نصف القطر ويزداد جذب النواة للإلكترون الخارجي</td><td class="down">تقل ↓</td><td>يبعد الإلكترون الخارجي عن النواة وتزداد الحجب</td></tr>
+   <tr><td><b>الكهروسالبية</b></td><td class="up">تزداد ↑</td><td>يقل نصف القطر فيزداد جذب الذرة للإلكترونات المشتركة</td><td class="down">تقل ↓</td><td>يزداد نصف القطر فيضعف الجذب</td></tr>
+  </tbody></table></div>
+ <div class="note imp"><b class="tag">ملخص سريع</b>الأعلى كهروسالبية: <b>F</b> (أعلى يمين الجدول، دون الغازات النبيلة). الأقل: <b>Fr / Cs</b> (أسفل يسار الجدول).</div>`; }
+
+function renderPanel(){
+  const L=state.lens, box=$("#lessonBody");
+  if(L===3){
+    const s=state.sub[3], p=PANELS[s];
+    box.innerHTML=`<h3 class="pt">${LENS_TITLE[3]} — ${PROP_TITLE[s]}</h3>`+p.html()+goldHtml();
+    if(p.init) p.init();
+  } else {
+    box.innerHTML=`<h3 class="pt">${LENS_TITLE[L]}</h3>`+LENS[L].html();
+    if(LENS[L].init) LENS[L].init();
+  }
 }
-$$("#l3tabs button").forEach(b=>b.onclick=()=>showPanel(b.dataset.t));
-showPanel("rad");
+
+/* ---------- lens + sub bar ---------- */
+function addRow(label,items,L){
+  const row=document.createElement("div"); row.className="filters"; row.style.width="100%";
+  const s=document.createElement("span"); s.className="lbl"; s.textContent=label; row.appendChild(s);
+  items.forEach(([v,t])=>{
+    const b=document.createElement("button"); b.className="fbtn"; b.dataset.v=v; b.textContent=t;
+    b.onclick=()=>{
+      if(L===2) state.sub[2]=(state.sub[2]===v&&v!=="all")?"all":v; else state.sub[L]=v;
+      markSub(); applyTable(); if(L===3) renderPanel();
+    };
+    row.appendChild(b);
+  });
+  $("#subbar").appendChild(row);
+}
+function markSub(){ $$("#subbar .fbtn").forEach(b=>b.classList.toggle("on",b.dataset.v===state.sub[state.lens])); }
+function renderSub(){
+  const L=state.lens; $("#subbar").innerHTML="";
+  if(L===1) addRow("تمييز:",[["none","الكل"],["rep","الممثلة"],["trans","الانتقالية"],["inner","الانتقالية الداخلية"],["mend","تنبؤات مندليف"]],1);
+  if(L===2){
+    addRow("الفئة:",[["all","الكل"],["b-s","s"],["b-p","p"],["b-d","d"],["b-f","f"]],2);
+    addRow("النوع:",[["t-metal","فلزات"],["t-nonmetal","لافلزات"],["t-metalloid","أشباه فلزات"]],2);
+    addRow("المجموعات:",[["g-alkali","قلوية"],["g-alkaline","قلوية أرضية"],["g-transition","انتقالية"],["g-inner","انتقالية داخلية"],["g-halogen","هالوجينات"],["g-noble","غازات نبيلة"]],2);
+  }
+  if(L===3) addRow("الخاصية:",[["rad","نصف قطر الذرة"],["ion","نصف قطر الأيون"],["ie","طاقة التأين"],["en","الكهروسالبية"],["oct","قاعدة الثمانية"]],3);
+  markSub();
+}
+function setLens(n){
+  state.lens=n; lensSeen.add(n); lset("lenses",JSON.stringify([...lensSeen]));
+  $$("#lenstabs button").forEach(b=>b.classList.toggle("on",+b.dataset.l===n));
+  renderSub(); applyTable(); renderPanel(); updProg();
+}
+
+/* ---------- init table ---------- */
+buildGrid($("#ptGrid"));
+$("#ptGrid").addEventListener("click",ev=>{ const e=ev.target.closest(".el"); if(e) pickEl(+e.dataset.z,true); });
+[11,17,13,26,2,12,8].forEach(z=>{ const b=document.createElement("button"); b.className="chipbtn"; b.dataset.z=z; b.textContent=EL[z-1][0]; b.onclick=()=>pickEl(z,true); $("#quick").appendChild(b); });
+$$("#lenstabs button").forEach(b=>{ b.onclick=()=>setLens(+b.dataset.l); });
+$$(".entry[data-lens]").forEach(a=>a.addEventListener("click",()=>setLens(+a.dataset.lens)));
+setLens(1); pickEl(17,false);
 
 /* ---------- flashcards ---------- */
 const FC=[
@@ -914,7 +949,7 @@ function renderQ(){
 }
 function renderScore(){
   const n=Q.list.length, pct=Math.round(Q.score/n*100);
-  let msg=pct>=85?"ممتاز! فهمك للفصل متين 🌟":(pct>=60?"جيد جدًا، راجعي الأسئلة التي أخطأتِ فيها وستصلين للدرجة الكاملة 💪":"بداية جيدة. ارجعي للدروس والبطاقات ثم أعيدي المحاولة، وستتحسن النتيجة بإذن الله 📘");
+  const msg=pct>=85?"ممتاز! فهمك للفصل متين 🌟":(pct>=60?"جيد جدًا، راجعي الأسئلة التي أخطأتِ فيها وستصلين للدرجة الكاملة 💪":"بداية جيدة. ارجعي للدروس والبطاقات ثم أعيدي المحاولة، وستتحسن النتيجة بإذن الله 📘");
   $("#quizBox").innerHTML=`<div class="score"><div class="ring" style="--pct:${pct}"><span>${Q.score}/${n}</span></div><h3>${pct}%</h3><p>${msg}</p>
    <div class="row"><button class="btn" id="retry">إعادة المحاولة</button>${Q.wrong.length?`<button class="btn alt" id="rev">مراجعة الأخطاء فقط (${Q.wrong.length})</button>`:""}</div></div>`;
   $("#retry").onclick=()=>startQuiz(QS.map((_,i)=>i),"all");
@@ -923,8 +958,8 @@ function renderScore(){
 startQuiz(QS.map((_,i)=>i),"all");
 updProg();
 
-/* ---------- footer fields ---------- */
 [["fName","student"],["fClass","section"]].forEach(([id,k])=>{ const el=$("#"+id); el.value=lget(k)||""; el.oninput=()=>lset(k,el.value); });
+
 </script>
 </body>
 </html>
